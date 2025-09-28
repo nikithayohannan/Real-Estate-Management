@@ -1,0 +1,33 @@
+!
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+    <script>
+        const token = 'eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX0FHRU5UIl0sInN1YiI6ImFnZW50MiIsImlhdCI6MTc1MTAxMTQxOCwiZXhwIjoxNzUxMDk3ODE4fQ.Ic739stKDBuo2XxGeZWRD7Ix1Jj1HPcswf01HBtIkg0';
+
+        const socket = new SockJS('http://localhost:8080/ws');
+        const client = Stomp.over(socket);
+
+        client.connect(
+          { Authorization: token },
+          frame => {
+            console.log('Connected');
+            client.subscribe('/user/queue/messages', m => console.log('Got:', m.body));
+            client.send('/app/chat/send', {}, JSON.stringify({
+              recipientId: 2,
+              recipientUsername: 'agent2',
+              content: 'Hi there!'
+            }));
+          },
+          err => console.error(err)
+        );
+    </script>
+
+    </script>
+
+</head>
+<body>
+
+</body>
+</html>
